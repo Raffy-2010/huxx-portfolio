@@ -1098,3 +1098,30 @@ footer p {
         transform: translate(-50%, -50%) scale(0.1);
     }
 }
+/* HUXX MOBILE TOUCH RIPPLE */
+.huxx-touch-ripple {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    border: 2px solid #a78bfa;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10003;
+    transform: translate(-50%, -50%);
+    animation: huxxTouchRipple 600ms ease-out forwards;
+}
+
+@keyframes huxxTouchRipple {
+    from {
+        opacity: 0.8;
+        width: 15px;
+        height: 15px;
+        box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+    }
+    to {
+        opacity: 0;
+        width: 90px;
+        height: 90px;
+        box-shadow: 0 0 30px rgba(139, 92, 246, 0);
+    }
+}

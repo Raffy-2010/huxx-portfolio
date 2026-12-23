@@ -134,3 +134,19 @@ window.addEventListener("pointermove", (event) => {
         trail.remove();
     }, 650);
 });
+// HUXX MOBILE TOUCH RIPPLE
+window.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch") return;
+
+    const ripple = document.createElement("span");
+    ripple.className = "huxx-touch-ripple";
+
+    ripple.style.left = `${event.clientX}px`;
+    ripple.style.top = `${event.clientY}px`;
+
+    document.body.appendChild(ripple);
+
+    setTimeout(() => {
+        ripple.remove();
+    }, 600);
+});
