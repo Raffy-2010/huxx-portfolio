@@ -1028,3 +1028,73 @@ footer p {
     opacity: 1;
     transition: opacity 0.7s ease;
 }
+/* HUXX HYBRID CURSOR */
+@media (pointer: fine) {
+    body {
+        cursor: none;
+    }
+
+    a, button {
+        cursor: none;
+    }
+
+    .huxx-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 38px;
+        height: 38px;
+        border: 2px solid #a78bfa;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        transition: width 0.2s ease,
+                    height 0.2s ease,
+                    background 0.2s ease;
+    }
+
+    .huxx-cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 7px;
+        height: 7px;
+        background: #c4b5fd;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10001;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 12px #a78bfa;
+    }
+
+    .huxx-cursor-ring.is-hovering {
+        width: 55px;
+        height: 55px;
+        background: rgba(139, 92, 246, 0.12);
+    }
+}
+/* HUXX FADING GLOW TRAIL */
+.huxx-trail {
+    position: fixed;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(167, 139, 250, 0.8);
+    box-shadow: 0 0 15px 5px rgba(139, 92, 246, 0.4);
+    pointer-events: none;
+    z-index: 10002;
+    transform: translate(-50%, -50%);
+    animation: huxxTrailFade 650ms ease-out forwards;
+}
+
+@keyframes huxxTrailFade {
+    from {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.1);
+    }
+}

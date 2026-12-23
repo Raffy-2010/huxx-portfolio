@@ -69,3 +69,68 @@ if (huxxImage) {
 
     }, 5000);
 }
+// HUXX HYBRID CURSOR WITH TRAIL
+const cursorRing = document.querySelector(".huxx-cursor-ring");
+const cursorDot = document.querySelector(".huxx-cursor-dot");
+
+if (cursorRing && cursorDot) {
+    let mouseX = 0;
+    let mouseY = 0;
+    let ringX = 0;
+    let ringY = 0;
+
+    window.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+
+        const hovering = event.target.closest(
+            "a, button, input, textarea, select"
+        );
+
+        cursorRing.classList.toggle(
+            "is-hovering",
+            Boolean(hovering)
+        );
+    });
+
+    function animateCursor() {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+
+        cursorRing.style.left = `${ringX}px`;
+        cursorRing.style.top = `${ringY}px`;
+
+        requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+}
+// HUXX FADING GLOW TRAIL
+let lastTrailTime = 0;
+
+window.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+
+    const now = Date.now();
+
+    if (now - lastTrailTime < 35) return;
+
+    lastTrailTime = now;
+
+    const trail = document.createElement("span");
+    trail.className = "huxx-trail";
+
+    trail.style.left = `${event.clientX}px`;
+    trail.style.top = `${event.clientY}px`;
+
+    document.body.appendChild(trail);
+
+    setTimeout(() => {
+        trail.remove();
+    }, 650);
+});
