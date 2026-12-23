@@ -49,9 +49,9 @@ revealElements.forEach((element) => {
 const huxxImage = document.querySelector("#huxx-image");
 
 const huxxImages = [
-    "huxx-1.png",
-    "huxx-2.png",
-    "huxx-3.png"
+    "huxx-1.webp",
+    "huxx-2.webp",
+    "huxx-3.webp"
 ];
 
 let currentImage = 0;
