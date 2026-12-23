@@ -1029,7 +1029,7 @@ footer p {
     transition: opacity 0.7s ease;
 }
 /* HUXX HYBRID CURSOR */
-@media (pointer: fine) {
+@media (any-pointer: fine) {
     body {
         cursor: none;
     }
